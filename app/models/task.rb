@@ -13,4 +13,22 @@ class Task < ApplicationRecord
   validates :title, presence: true
   validates :progress, numericality: { only_integer: true, in: 0..100 }, allow_nil: true
   validates :status, :priority, presence: true
+
+  def complete_tree!
+    transaction do
+      children.each do |child|
+        child.complete_tree!
+      end
+      update!(status: :done, progress: 100)
+    end
+  end
+
+  def reopen_with_parents!
+    transaction do
+      update!(status: :in_progress, progress: 0)
+      if parent && parent.status == 'done'
+        parent.reopen_with_parents!
+      end
+    end
+  end
 end

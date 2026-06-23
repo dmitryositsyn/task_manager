@@ -1,0 +1,26 @@
+<%# Этот партиал принимает task и уровень вложенности level (по умолчанию 0) %>
+<% task = local_assigns[:task] %>
+<% level = local_assigns[:level] || 0 %>
+
+<tr>
+  <td style="padding-left: <%= level * 20 %>px;">
+    <%= task.title %>
+  </td>
+  <td><%= task.status %></td>
+  <td><%= task.priority %></td>
+  <td><%= task.progress %></td>
+  <td><%= link_to "Show", task_path(task) %></td>
+  <td><%= link_to "Edit", edit_task_path(task) %></td>
+  <td><%= button_to "Delete", task_path(task), method: :delete, data: { turbo_confirm: "Delete this task and all child tasks?" } %></td>
+  <% if task.status != 'done' %>
+    <td><%= button_to "Complete", complete_task_path(task), method: :post, data: { turbo_confirm: "Complete all subtasks?" } %></td>
+  <% else %>
+    <td><%= button_to "Reopen", reopen_task_path(task), method: :post, data: { turbo_confirm: "Reopen all parent tasks?" } %></td>
+  <% end %>
+</tr>
+
+<%# Сортируем дочерние задачи по количеству их собственных детей (по возрастанию) %>
+<% children_sorted = task.children.sort_by { |child| child.children.count } %>
+<% children_sorted.each do |child| %>
+  <%= render "task_tree", task: child, level: level + 1 %>
+<% end %>

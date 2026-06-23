@@ -1,0 +1,23 @@
+<h1><%= @title %></h1>
+
+<%= link_to @link_text, @link_path %>
+<br><br>
+
+<%= link_to "Bro, you should create new task NOW!", new_task_path %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Priority</th>
+      <th>Progress</th>
+      <th colspan="4"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @root_tasks.each do |task| %>
+      <%= render "task_tree", task: task, level: 0 %>
+    <% end %>
+  </tbody>
+</table>
