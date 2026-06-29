@@ -1,19 +1,44 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  title: MyString
-  description: MyText
-  status: MyString
-  priority: MyString
-  progress: 1
-  parent: one
-  notes: MyText
+parent_task:
+  title: Parent Task
+  description: A top-level task
+  status: todo
+  priority: medium
+  progress: 0
 
-two:
-  title: MyString
-  description: MyText
-  status: MyString
-  priority: MyString
-  progress: 1
-  parent: two
-  notes: MyText
+child_task:
+  title: Child Task
+  description: A subtask
+  status: in_progress
+  priority: high
+  progress: 50
+  parent: parent_task
+
+grandchild_task:
+  title: Grandchild Task
+  status: todo
+  parent: child_task 
+
+done_task:
+  title: Done Task
+  status: done
+  priority: low
+  progress: 100
+
+done_parent_task:
+  title: Done Parent Task
+  status: done
+  progress: 100
+
+done_child_task:
+  title: Done Child Task
+  status: done
+  progress: 100
+  parent: done_parent_task
+
+done_grandchild_task:
+  title: Done Grandchild Task
+  status: done
+  progress: 100
+  parent: done_child_task

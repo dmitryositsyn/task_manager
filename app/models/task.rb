@@ -3,11 +3,9 @@ class Task < ApplicationRecord
   has_many :children, class_name: "Task", foreign_key: "parent_id", dependent: :destroy
 
   # Исправленный синтаксис enum для Rails 8
-  enum :status, [:todo, :in_progress, :on_hold, :done, :cancelled]
-  enum :priority, [:low, :medium, :high, :critical]
+  enum :status, { todo: "todo", in_progress: "in_progress", on_hold: "on_hold", done: "done", cancelled: "cancelled" }
+  enum :priority, { low: "low", medium: "medium", high: "high", critical: "critical" }
 
-  attribute :status, :string, default: "todo"
-  attribute :priority, :string, default: "medium"
   attribute :progress, :integer, default: 0
 
   validates :title, presence: true
